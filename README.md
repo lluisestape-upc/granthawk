@@ -124,6 +124,17 @@ No secrets in code — env only, `.env` git-ignored. The agent loop is bounded (
 token budget). Every external call has timeouts, retries, and a graceful fallback, so the live
 demo survives a flaky network. In `GRANTHAWK_DEMO_MODE=1` the happy path makes zero network calls.
 
+## Built by an autonomous agent team
+
+GrantHawk was built by a Claude Code multi-agent swarm — a Tech Lead orchestrator delegating to
+seven specialist agents (Slack platform, agent/MCP, backend, QA, code review, demo, design) — in
+an 8-day sprint. Each agent owned its module and integrated behind a single seam. Their role
+definitions live in [`.claude/agents/`](.claude/agents/).
+
+<p align="center">
+  <img src="assets/agent_team.svg" width="840" alt="The autonomous agent team that built GrantHawk" />
+</p>
+
 ## License
 
 MIT — see [LICENSE](LICENSE).

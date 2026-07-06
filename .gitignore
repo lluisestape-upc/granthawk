@@ -34,5 +34,5 @@ granthawk.db
 .DS_Store
 Thumbs.db
 
-# --- Local agent team / preview config ---
-.claude/
+# --- Local preview config (agent charters ARE tracked) ---
+.claude/launch.json
