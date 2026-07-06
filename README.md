@@ -1,10 +1,6 @@
 <p align="center">
-  <img src="assets/brand/granthawk_logo.png" width="140" alt="GrantHawk logo" />
+  <img src="assets/og_banner.svg" width="100%" alt="GrantHawk — grants, found and drafted, in Slack" />
 </p>
-
-<h1 align="center">GrantHawk</h1>
-
-<p align="center"><strong>Grants, found and drafted — in Slack.</strong></p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/track-Agent%20for%20Good-00A271" alt="Agent for Good" />
