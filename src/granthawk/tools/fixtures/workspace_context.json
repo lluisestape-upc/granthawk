@@ -1,0 +1,59 @@
+{
+  "_comment": "Simulated Slack workspace hits for the RTS (assistant.search.context) fallback path. These stand in for real nonprofit channel history — mission chatter, past-program recaps, impact numbers, and a prior grant application excerpt — so the demo grounds fit-scoring and drafting in the org's own voice/evidence when no live RTS token is configured. Shape mirrors the ContextHit records _map_rts_record produces.",
+  "hits": [
+    {
+      "type": "message",
+      "channel": "#programs",
+      "channel_type": "public_channel",
+      "user": "Maria (Program Director)",
+      "ts": "2026-01-14",
+      "permalink": "https://nonprofit.slack.com/archives/C_PROGRAMS/p1",
+      "text": "Wrapped our fall Code Club season: we served 240 kids across 6 rural schools, up from 150 last year. 78% of participants had never used a laptop before joining."
+    },
+    {
+      "type": "message",
+      "channel": "#impact",
+      "channel_type": "public_channel",
+      "user": "Maria (Program Director)",
+      "ts": "2026-02-02",
+      "permalink": "https://nonprofit.slack.com/archives/C_IMPACT/p2",
+      "text": "Reminder for reports: our mission is to close the digital divide for youth in rural and low-income communities. We measure success by devices-in-hands, hours of instruction delivered, and post-program confidence surveys."
+    },
+    {
+      "type": "message",
+      "channel": "#grants",
+      "channel_type": "private_channel",
+      "user": "Maria (Program Director)",
+      "ts": "2025-11-20",
+      "permalink": "https://nonprofit.slack.com/archives/C_GRANTS/p3",
+      "text": "Prior application excerpt (Digital Bridges Fund, awarded $40k): 'Riverside Reading Room delivers hands-on coding and internet-safety curricula to first-generation learners aged 8-18. Over three years we have reached 1,900 students across 14 partner schools, with 84% completing the full program.'"
+    },
+    {
+      "type": "message",
+      "channel": "#programs",
+      "channel_type": "public_channel",
+      "user": "Devon Miller (Operations)",
+      "ts": "2026-03-05",
+      "permalink": "https://nonprofit.slack.com/archives/C_PROGRAMS/p4",
+      "text": "Our media-literacy workshop with parents was a hit — 40 families attended, and we handed out 35 refurbished laptops donated by a local employer. Rural broadband is still the biggest barrier we hear about."
+    },
+    {
+      "type": "file",
+      "channel": "#grants",
+      "channel_type": "private_channel",
+      "user": "Devon Miller (Operations)",
+      "ts": "2026-01-30",
+      "permalink": "https://nonprofit.slack.com/files/F_IMPACT2025",
+      "text": "Impact_Report_2025.pdf — Highlights: 240 youth served, 6 rural school partners, 1,120 instruction hours delivered, 92% of families reported improved confidence with technology."
+    },
+    {
+      "type": "message",
+      "channel": "#general",
+      "channel_type": "public_channel",
+      "user": "Maria (Program Director)",
+      "ts": "2026-04-11",
+      "permalink": "https://nonprofit.slack.com/archives/C_GENERAL/p5",
+      "text": "Board asked what makes us fundable: we're a registered 501(c)(3), 4 years operating, focused squarely on rural youth digital literacy — not a general ed org spreading thin."
+    }
+  ]
+}

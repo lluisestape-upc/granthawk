@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Riverside Reading Room</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #03325E;
+            --accent: #00A271;
+            --surface: #F5F9FC;
+            --text-dark: #1E293B;
+            --text-light: #64748B;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-dark);
+            background-color: var(--surface);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, .brand {
+            font-family: 'Outfit', sans-serif;
+            color: var(--primary);
+        }
+
+        header {
+            background: white;
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .brand {
+            font-size: 1.5rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .brand-icon {
+            color: var(--accent);
+            font-size: 1.8rem;
+        }
+
+        nav {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        .btn {
+            background-color: var(--accent);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 162, 113, 0.2);
+            color: white;
+        }
+
+        .hero {
+            padding: 6rem 5%;
+            background: linear-gradient(135deg, var(--primary) 0%, #064e8f 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .hero h1 {
+            color: white;
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: #E2E8F0;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            padding: 4rem 5%;
+            max-width: 1200px;
+            margin: -4rem auto 0;
+            position: relative;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            border-top: 4px solid var(--accent);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        .content-section {
+            padding: 5rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .content-section.reverse {
+            background-color: white;
+            max-width: 100%;
+        }
+
+        .content-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .content-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .content-text p {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
+        }
+
+        .image-placeholder {
+            width: 100%;
+            height: 400px;
+            background-color: #E2E8F0;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-light);
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.25rem;
+            overflow: hidden;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            background-image: url('../assets/persona_imagery/persona_collective.png');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .team {
+            padding: 5rem 5%;
+            background-color: var(--surface);
+            text-align: center;
+        }
+
+        .team h2 {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .team-grid {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .team-member {
+            background: white;
+            padding: 2rem;
+            border-radius: 16px;
+            flex: 1;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        .avatar {
+            width: 80px;
+            height: 80px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+            margin: 0 auto 1rem;
+        }
+
+        .team-member h3 {
+            margin-bottom: 0.25rem;
+        }
+        
+        .team-role {
+            color: var(--accent);
+            font-weight: 500;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        footer {
+            background: var(--primary);
+            color: white;
+            padding: 4rem 5%;
+            text-align: center;
+        }
+        
+        .budget-badge {
+            display: inline-block;
+            background: rgba(0, 162, 113, 0.15);
+            color: var(--accent);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.875rem;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="brand">
+            <span class="brand-icon">📚</span> Riverside Reading Room
+        </div>
+        <nav>
+            <a href="#">Our Impact</a>
+            <a href="#">Programs</a>
+            <a href="#">About Us</a>
+            <a href="#" class="btn">Donate</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Closing the digital divide for rural youth.</h1>
+        <p>We provide literacy tutoring and vital digital access for children ages 6–12 in low-income communities. Every child deserves the tools to write their own future.</p>
+        <a href="#" class="btn">Learn About Fall Code Club</a>
+    </section>
+
+    <section class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-number">1,900+</div>
+            <div class="stat-label">Students Reached via Digital Bridges Fund</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">240</div>
+            <div class="stat-label">Kids Served in Fall Code Club</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">84%</div>
+            <div class="stat-label">Program Completion Rate</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">6</div>
+            <div class="stat-label">Rural Schools Supported</div>
+        </div>
+    </section>
+
+    <section class="content-section reverse">
+        <div class="content-inner">
+            <div class="image-placeholder"></div>
+            <div class="content-text">
+                <div class="budget-badge">Registered 501(c)(3) — 4 Years Running</div>
+                <h2>Small Team. Massive Impact.</h2>
+                <p>Despite operating on a tight annual budget of under $180,000 with only 2.5 staff members, Riverside Reading Room consistently delivers transformative educational outcomes.</p>
+                <p>Our recent $40,000 Digital Bridges Fund award allowed us to dramatically scale our reach. <strong>Our next goal:</strong> Securing a $25,000 grant to hire a second dedicated tutor and expand our services to 40 more kids.</p>
+                <a href="Impact_Report_2025.pdf" style="color: var(--accent); font-weight: 600; text-decoration: none;">Download Impact_Report_2025.pdf &rarr;</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="team">
+        <h2>Meet Our Dedicated Team</h2>
+        <div class="team-grid">
+            <div class="team-member">
+                <div class="avatar">M</div>
+                <h3>Maria</h3>
+                <div class="team-role">Program Director & Founder</div>
+                <p style="color: var(--text-light); font-size: 0.9rem;">Maria leads our educational vision, actively tutors students, and manages all core operations of the reading room.</p>
+            </div>
+            <div class="team-member">
+                <div class="avatar" style="background: var(--accent);">D</div>
+                <h3>Devon Miller</h3>
+                <div class="team-role">Operations (Half-Time)</div>
+                <p style="color: var(--text-light); font-size: 0.9rem;">Devon handles the day-to-day logistics, grant monitoring, and technology infrastructure that keeps our programs running.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="brand" style="color: white; justify-content: center; margin-bottom: 1rem;">
+            <span class="brand-icon">📚</span> Riverside Reading Room
+        </div>
+        <p style="opacity: 0.8;">Empowering rural youth through literacy and digital access.</p>
+        <p style="opacity: 0.6; margin-top: 2rem; font-size: 0.8rem;">&copy; 2025 Riverside Reading Room. 501(c)(3) Nonprofit.</p>
+    </footer>
+
+</body>
+</html>

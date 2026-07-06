@@ -1,0 +1,20 @@
+# GrantHawk — runtime dependencies
+# Pinned loosely (compatible-release) so specialists can bump patch/minor freely.
+
+# --- Slack surface (slack-platform-engineer) ---
+slack-bolt~=1.20          # Bolt for Python; Socket Mode for local dev
+slack-sdk~=3.31           # transitive via bolt, pinned for clarity
+
+# --- Agent brain (agent-mcp-engineer) ---
+anthropic~=0.40           # Claude API client (claude-sonnet-5 default)
+mcp~=1.2                  # Model Context Protocol client/server SDK
+
+# --- Backend / infra (backend-engineer) ---
+python-dotenv~=1.0        # load .env for local dev
+httpx~=0.27              # HTTP client for RTS API calls (timeouts + retries)
+tenacity~=9.0            # retry-with-backoff for flaky external calls
+# NOTE: SQLite uses the stdlib `sqlite3` — no dependency needed.
+
+# --- Dev / test (qa-tester) ---
+pytest~=8.3
+pytest-mock~=3.14

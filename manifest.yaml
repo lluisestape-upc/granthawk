@@ -1,0 +1,68 @@
+# GrantHawk — Slack app manifest (first cut).
+# Owner: slack-platform-engineer. Import at https://api.slack.com/apps > Create New App > From manifest.
+# Socket Mode is ON for local dev, so no request URLs are needed.
+# When you add/remove a scope, event, or command here, note it in docs/DECISIONS.md.
+
+display_information:
+  name: GrantHawk
+  description: Finds fresh grant opportunities for small nonprofits and drafts applications, in Slack.
+  background_color: "#1a3d2f"
+
+features:
+  bot_user:
+    display_name: granthawk
+    always_online: true
+  app_home:
+    home_tab_enabled: true       # GrantHawk Home tab: profile + tracked grants + deadlines
+    messages_tab_enabled: true   # keep the Messages tab (DMs to the agent)
+    messages_tab_read_only_enabled: false
+  assistant_view:
+    # Makes GrantHawk a first-class agent in Slack's AI assistant pane.
+    # Bolt for Python's Assistant helper implements this (assistant_view)
+    # experience (assistant_thread_started / assistant_thread_context_changed).
+    assistant_description: "Find grants that match your nonprofit's mission, track deadlines, and draft applications — all in one place."
+    suggested_prompts:
+      - title: "Find matching grants"
+        message: "Find grants that match our mission"
+      - title: "Upcoming deadlines"
+        message: "What deadlines are coming up?"
+      - title: "Draft an application"
+        message: "Draft an application for our top grant"
+  slash_commands:
+    - command: /grant-profile
+      description: Set or update your nonprofit's mission profile
+      usage_hint: "[opens a form]"
+      should_escape: false
+    - command: /grant-scan
+      description: Scan for newly-opened grants matching your mission
+      usage_hint: "[optional focus keyword]"
+      should_escape: false
+
+oauth_config:
+  scopes:
+    bot:
+      - commands            # slash commands (/grant-profile, /grant-scan)
+      - chat:write          # post grant cards + drafts; also covers chat.scheduleMessage (deadline reminders)
+      - chat:write.public    # post to channels the bot isn't a member of
+      - channels:read       # resolve public channel ids
+      - groups:read         # resolve private channel ids (if the grants channel is private)
+      - users:read          # resolve the submitting user for the profile-saved DM
+      - im:write            # open a DM to confirm profile saves
+      - im:history          # receive message.im events in the Assistant thread
+      - assistant:write     # Assistant pane: suggested prompts, status, thread title
+      # chat.scheduleMessage (deadline reminders) needs no extra scope beyond
+      # chat:write — reminders post into the grants channel at deadline - lead.
+
+settings:
+  socket_mode_enabled: true
+  event_subscriptions:
+    bot_events:
+      - app_mention                        # let users @GrantHawk in a channel
+      - message.im                         # handle DMs + Assistant-thread messages
+      - app_home_opened                    # publish the GrantHawk Home tab on open
+      - assistant_thread_started           # Assistant pane: greet + suggest prompts
+      - assistant_thread_context_changed   # Assistant pane: track thread context
+  interactivity:
+    is_enabled: true        # buttons (Draft application) + modal submissions
+  org_deploy_enabled: false
+  token_rotation_enabled: false
